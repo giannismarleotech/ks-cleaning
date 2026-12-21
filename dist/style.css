@@ -14,3 +14,124 @@
 .intro-logo{transform-style:preserve-3d;perspective:800px}
 @keyframes logoIn{0%{opacity:0;transform:perspective(800px) rotateY(-16deg) rotateX(7deg) translateY(13px) scale(.96)}50%{opacity:1;transform:perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero-photo img{transform:none!important}.ks-cursor{display:none!important}.cursor-enhanced,.cursor-enhanced a,.cursor-enhanced button,.cursor-enhanced summary{cursor:auto!important}}
+
+/* Motion identity: crisp, glass-clear and recognisably KS. */
+.ks-mark{position:relative;width:100%;display:block;aspect-ratio:1864/794;background:linear-gradient(to bottom,#b6c8e7 0 38%,#182647 38% 100%);-webkit-mask:url('/assets/logo.png') center / contain no-repeat;mask:url('/assets/logo.png') center / contain no-repeat}
+.ks-mark img{opacity:0;width:100%;height:auto}
+.nav .brand{width:218px;transition:transform .35s ease}
+.nav .brand:hover{transform:translateY(-2px)}
+.footer .brand{width:236px;background:none;padding:0;border-radius:0}
+.footer .ks-mark{background:linear-gradient(to bottom,#bcd0f2 0 38%,#fff 38% 100%)}
+.credit{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.credit>span{font-size:.77rem;white-space:nowrap;color:#c6d5eb}
+.footer-bottom{align-items:center;column-gap:22px;row-gap:14px}
+.preview-notice{flex:1;min-width:250px;line-height:1.55}
+.footer-bottom .legal{flex:1 1 270px;justify-content:center}
+.marleo-sign{display:inline-flex!important;align-items:center;gap:8px;text-decoration:none!important;white-space:nowrap;font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:1.48rem!important;letter-spacing:-.06em;line-height:1;color:#fff!important;transition:transform .32s ease,filter .32s ease}
+.marleo-sign svg{width:27px;height:31px;display:block;flex-shrink:0}
+.marleo-sign .gt{background:linear-gradient(100deg,#ff8a2b,#ff2a86);color:transparent;-webkit-background-clip:text;background-clip:text}
+.marleo-sign:hover{transform:translateY(-2px);filter:drop-shadow(0 3px 8px #ff5a5945)}
+.hero{background:linear-gradient(116deg,#f9fbfe 0%,#edf3fc 46%,#d1e1f4 100%);isolation:isolate}
+.hero-copy{position:relative;overflow:visible}
+.hero-copy:before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:-120px -10px -100px -150px;background:radial-gradient(ellipse at 33% 16%,#c9ddf94e,transparent 58%);animation:soft-light 9s ease-in-out infinite alternate}
+@keyframes soft-light{0%{transform:translate(-3%,-2%) scale(.94)}100%{transform:translate(5%,3%) scale(1.1)}}
+.hero h1{line-height:.98}
+.hero h1 span{display:inline-block;margin-top:12px;position:relative;color:#4f75a9}
+.hero h1 span:after{content:'';position:absolute;left:1%;width:92%;bottom:-10px;height:3px;background:linear-gradient(90deg,#bfd2ed,transparent);transform-origin:left;transform:scaleX(0);animation:draw-line 1.05s .8s cubic-bezier(.16,.88,.4,1) both}
+@keyframes draw-line{to{transform:scaleX(1)}}
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy>p:not(.eyebrow),.hero-copy .actions{animation:hero-arrive .95s cubic-bezier(.18,.65,.25,1) both}
+.hero-copy .eyebrow{animation-delay:.06s}.hero-copy h1{animation-delay:.16s}.hero-copy>p:not(.eyebrow){animation-delay:.32s}.hero-copy .actions{animation-delay:.46s}
+@keyframes hero-arrive{from{transform:translateY(25px);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+.hero-photo{overflow:hidden;background:#d6e4f6;--px:0px;--py:0px}
+.hero-shot{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.07);transition:opacity 1s ease,transform 1.8s cubic-bezier(.19,.62,.27,1),visibility 1s;will-change:opacity,transform}
+.hero-shot.active{opacity:1;visibility:visible;transform:scale(1)}
+.hero-shot img{position:absolute;inset:0;transform:scale(1.06) translate(var(--px),var(--py)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .7s cubic-bezier(.18,.65,.27,1)}
+.hero-photo:after{background:linear-gradient(180deg,transparent 56%,#101f3e5e 75%,#0d1b32b8 100%);z-index:2;pointer-events:none}
+.hero-photo:before{z-index:3}
+.glass-light{position:absolute;inset:-30% -35%;pointer-events:none;z-index:3;background:linear-gradient(115deg,transparent 36%,#ffffff10 45%,#ffffff29 49%,#ffffff08 52%,transparent 62%);transform:translateX(-95%);opacity:0}
+.hero-photo.shimmer .glass-light{animation:glass-swipe 1.3s cubic-bezier(.1,.77,.24,1) both}
+@keyframes glass-swipe{0%{opacity:0;transform:translateX(-95%)}20%{opacity:1}90%{opacity:.5}100%{opacity:0;transform:translateX(110%)}}
+.hero-controls{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 28px;z-index:5}
+.hero-controls .hero-caption{position:static;color:#fff;text-shadow:0 2px 6px #0007;font-size:.88rem;font-weight:800}
+.hero-switch{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.slide-dot{position:relative;width:28px;height:36px;border:0;padding:0;background:transparent}
+.slide-dot::after{content:'';position:absolute;left:3px;right:3px;top:17px;height:3px;border-radius:3px;background:#ffffff75;transition:height .25s,background .25s,transform .25s}
+.slide-dot.active::after{background:#fff;transform:scaleY(1.65)}
+.slide-dot:hover::after{background:white}
+.slide-pause{height:36px;width:36px;margin-left:4px;padding:0;display:grid;place-items:center;border:1px solid #ffffff99;background:#19324f45;color:#fff;border-radius:50%;font-weight:800;font-size:.9rem;backdrop-filter:blur(5px)}
+.slide-pause:hover{background:#fff;color:#17274a}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:before{content:'';position:absolute;inset:-30% -20%;z-index:-1;background:linear-gradient(115deg,transparent 36%,#fff2 48%,transparent 60%);transform:translateX(-110%);transition:transform .7s cubic-bezier(.17,.55,.3,1)}
+.btn:hover:before{transform:translateX(110%)}
+.service-card{border-radius:8px;overflow:hidden;perspective:1000px;--tilt-x:0deg;--tilt-y:0deg;--card-x:50%;--card-y:50%;transition:transform .35s cubic-bezier(.19,.7,.25,1),box-shadow .3s,border-color .3s;position:relative}
+.service-card .photo{position:relative;isolation:isolate}
+.service-card .photo::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at var(--card-x) var(--card-y),#fff5,transparent 56%);opacity:0;transition:opacity .35s}
+.service-card:hover .photo::after{opacity:.8}
+.service-card:hover img{transform:scale(1.095)}
+.service-card:hover{transform:translateY(-7px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));box-shadow:0 18px 35px #18335818}
+.service-body{position:relative}
+.service-body .textlink{transition:color .25s,border .25s,letter-spacing .25s}
+.service-card:hover .textlink{letter-spacing:.015em}
+.service-card:focus-within{border-color:#7399c9;box-shadow:0 8px 26px #162c5419}
+.gallery-card{border-radius:6px}
+.gallery-card .cap{transition:padding .35s ease,background .35s}
+.gallery-card:hover .cap{padding-bottom:22px;background:linear-gradient(transparent,#0b1936df)}
+.lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;background:#152947c0;border:1px solid #9eb4d770;color:#fff;border-radius:100%;font-size:2rem;line-height:.7;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.lightbox-prev{left:18px}.lightbox-next{right:18px}
+.lightbox-prev:hover,.lightbox-next:hover{background:#c9dcf4;color:#14264b}
+.lightbox figure{animation:photo-in .35s ease}
+@keyframes photo-in{0%{transform:scale(.97);opacity:0}100%{transform:none;opacity:1}}
+.split-media img{transition:transform 1s cubic-bezier(.17,.68,.26,1);transform:scale(1.03)}
+.split:hover .split-media img{transform:scale(1.075)}
+.trust-mark{transition:transform .5s ease,background .3s ease}
+.trust-item:hover .trust-mark{transform:rotate(135deg) scale(1.15);background:#d2e3f9}
+.locations{background:radial-gradient(ellipse at 90% 15%,#dbe9f7,#edf3fa 65%)}
+.cta-band{background:linear-gradient(110deg,#c8d9f0,#e1ebf9);position:relative;overflow:hidden}
+.cta-band:before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;right:-135px;top:-210px;border:1px solid #ffffff9b;box-shadow:0 0 0 30px #ffffff18,0 0 0 75px #ffffff12;pointer-events:none;animation:cta-light 9s ease-in-out infinite alternate}
+@keyframes cta-light{to{transform:translate(-40px,40px) rotate(25deg)}}
+.cta-band .shell{position:relative}
+.footer{background:radial-gradient(ellipse at 10% 5%,#233c61,#101e3a 75%);overflow:hidden}
+.js .reveal{transform:translateY(34px) scale(.989);transition:opacity .78s ease,transform .8s cubic-bezier(.17,.7,.26,1);transition-delay:var(--reveal-delay,0ms)}
+.js .reveal.visible{transform:none;opacity:1}
+.intro{background:radial-gradient(ellipse at center,#f5f9ff,#ffffff 63%);animation:introout-v2 2.25s ease both;overflow:hidden}
+.intro-logo{width:min(440px,78vw)!important;animation:logoInV2 1.6s cubic-bezier(.15,.83,.3,1) both}
+.intro-logo:after{content:'';position:absolute;inset:-8px;background:linear-gradient(108deg,transparent 31%,#ffffffc0 49%,transparent 64%);animation:sweepV2 1.25s .35s ease both;pointer-events:none}
+.intro-ring{position:absolute;width:clamp(210px,52vw,620px);aspect-ratio:1;border:1px solid #d5e0f0;border-radius:50%;box-shadow:0 0 0 32px #dce8f72e,0 0 0 85px #dce8f716;animation:ringV2 1.8s cubic-bezier(.21,.7,.3,1) both}
+@keyframes ringV2{from{transform:scale(.76);opacity:0}60%{opacity:.8}to{transform:scale(1.1);opacity:0}}
+@keyframes logoInV2{0%{transform:perspective(1000px) rotateY(-27deg) rotateX(10deg) scale(.87);opacity:0;filter:blur(4px)}45%{transform:perspective(1000px) rotateY(4deg) rotateX(0) scale(1.02);opacity:1;filter:none}100%{transform:none;opacity:1}}
+@keyframes sweepV2{from{transform:translateX(-110%)}to{transform:translateX(115%)}}
+@keyframes introout-v2{0%,76%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(hover:hover) and (pointer:fine){.ks-cursor{width:31px;height:31px;border:1.5px solid #80a7d6;box-shadow:0 0 0 1px #fff9,0 3px 8px #122c4d12;background:#bcd3f109}.ks-cursor.interactive{width:44px;height:44px;background:#bed9ff32;border-color:#446caa}.ks-cursor.pressed{width:21px;height:21px;background:#92b6e14a}.ks-cursor::after{background:#32578b;width:5px;height:5px}}
+@media(max-width:1180px){.nav .brand{width:188px}.footer .brand{width:210px}.footer-bottom .legal{justify-content:flex-start}}
+@media(max-width:900px){.nav .brand{width:158px}.hero-controls{padding:16px 18px}.hero-controls .hero-caption{font-size:.77rem}.slide-dot{width:21px}.footer .brand{width:195px}.marleo-sign{font-size:1.35rem!important}.marleo-sign svg{width:24px;height:27px}}
+@media(max-width:620px){.nav .brand{width:143px}.hero-copy:before{inset:-40px -10px}.hero h1 span{margin-top:8px}.hero h1 span:after{bottom:-6px}.hero-photo{aspect-ratio:1.28}.hero-controls{padding:10px 12px}.hero-controls .hero-caption{font-size:.72rem;max-width:57%}.slide-dot{width:19px;height:32px}.slide-dot::after{top:15px}.slide-pause{width:31px;height:31px}.footer .brand{width:183px}.footer-bottom .legal{justify-content:flex-start;flex-basis:100%}.preview-notice{min-width:0;flex-basis:100%}.service-card:hover{transform:none}.lightbox-prev,.lightbox-next{width:37px;height:37px;font-size:1.7rem;top:auto;bottom:22px;transform:none}.lightbox-prev{left:18px}.lightbox-next{right:18px}}
+@media(prefers-reduced-motion:reduce){.hero-shot,.hero-shot img,.service-card,.service-card:hover,.split-media img{transform:none!important}.hero-copy .eyebrow,.hero-copy h1,.hero-copy>p,.hero-copy .actions{opacity:1!important;filter:none!important;animation:none!important}.hero h1 span:after{transform:none}.js .reveal{opacity:1!important;transform:none!important}.hero-copy:before,.glass-light,.cta-band:before{animation:none!important}.intro{display:none!important}}
+@media(hover:hover) and (pointer:fine){.js .service-card.reveal.visible:hover{transform:translateY(-7px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition-delay:0ms}}
+
+/* Geometric brand typography. Jost is a Futura-inspired webfont with
+   the same round, lightly weighted visual language as the KS wordmark. */
+@font-face{font-family:KS Geometric;src:url('/assets/jost-regular.woff') format('woff');font-style:normal;font-weight:300 500;font-display:swap}
+@font-face{font-family:KS Geometric;src:url('/assets/jost-bold.woff') format('woff');font-style:normal;font-weight:600 900;font-display:swap}
+body{font-family:"KS Geometric","Century Gothic",Futura,Arial,sans-serif;font-size:17px;font-weight:400;line-height:1.6}
+h1,h2,h3{font-weight:400;letter-spacing:-.043em;line-height:1.08}
+.hero h1{font-weight:400;letter-spacing:-.06em;font-size:clamp(3.35rem,6.1vw,7.2rem)}
+.hero h1 span{font-weight:400;letter-spacing:-.06em}
+.hero-copy p:not(.eyebrow){font-size:1.2rem;line-height:1.55}
+.eyebrow{font-size:.77rem;letter-spacing:.18em;font-weight:600}
+.navlinks{font-size:1.03rem;font-weight:400}
+.navdrop button{font-weight:400}
+.btn{font-size:1rem;font-weight:600;letter-spacing:.005em;border-radius:4px}
+.trust-item strong{font-weight:600;font-size:1.04rem}
+.trust-item small{font-size:.9rem}
+.service-body h3{font-size:1.65rem;letter-spacing:-.04em}
+.service-body p{font-size:1.02rem}
+.textlink{font-weight:600;font-size:1rem}
+.footer h3{font-weight:600}
+.footer a,.footer button,.footer p{font-size:1rem}
+.footer-bottom .legal a,.footer-bottom .legal button{font-size:.86rem}
+.footer-bottom .marleo-sign{font-family:Manrope,Arial,sans-serif!important;font-weight:800}
+.summary,summary{font-weight:600;font-size:1.05rem}
+.field label{font-weight:600;font-size:.95rem}
+@media(max-width:1180px){.hero h1{font-size:clamp(3rem,6.5vw,5.7rem)}}
+@media(max-width:900px){.hero h1{font-size:clamp(2.65rem,6vw,4.6rem)}.hero-copy p:not(.eyebrow){font-size:1.05rem}.navlinks{font-size:1rem}.btn{font-size:.92rem}}
+@media(max-width:620px){.hero h1{font-size:clamp(3.2rem,13vw,4.9rem)}.hero-copy p:not(.eyebrow){font-size:1.08rem}.hero .btn,.nav>.btn{font-size:.84rem}.service-body h3{font-size:1.5rem}.footer p,.footer a,.footer button{font-size:.94rem}.topbar{font-size:.78rem}}
