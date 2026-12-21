@@ -1,6 +1,6 @@
 document.documentElement.classList.add('js');
 const q=(s,p=document)=>p.querySelector(s),qa=(s,p=document)=>Array.from(p.querySelectorAll(s));
-try{if(!sessionStorage.getItem('ks-intro-seen-v2')){const intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');intro.innerHTML='<span class="intro-ring"></span><div class="intro-logo"><span class="ks-mark"><img src="/assets/logo.png" alt=""></span></div>';document.body.appendChild(intro);sessionStorage.setItem('ks-intro-seen-v2','1');setTimeout(()=>intro.remove(),2280)}}catch{}
+try{if(!sessionStorage.getItem('ks-intro-seen-v2')){const intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');intro.innerHTML='<div class="intro-logo"><span class="ks-mark"><img src="/assets/logo.png" alt=""></span></div>';document.body.appendChild(intro);sessionStorage.setItem('ks-intro-seen-v2','1');setTimeout(()=>intro.remove(),1520)}}catch{}
 const toggle=q('.menu-toggle'),links=q('.navlinks'),drop=q('.navdrop'),dropButton=q('.navdrop>button');if(toggle&&links){toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menu sluiten':'Menu openen')});qa('a',links).forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false')}))}
 if(dropButton){dropButton.addEventListener('click',()=>{const open=drop.classList.toggle('open');dropButton.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!drop.contains(e.target)){drop.classList.remove('open');dropButton.setAttribute('aria-expanded','false')}})}
 const reveal=qa('.reveal');qa('.service-grid,.gallery-grid').forEach(group=>qa('.reveal',group).forEach((el,i)=>el.style.setProperty('--reveal-delay',Math.min(i%3,2)*95+'ms')));if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});reveal.forEach(x=>obs.observe(x))}else reveal.forEach(x=>x.classList.add('visible'));
@@ -15,7 +15,28 @@ if(heroGallery){const shots=qa('.hero-shot',heroGallery),dots=qa('.slide-dot',he
  const schedule=()=>{clearInterval(timer);if(!paused&&!hovered&&!focused&&visible&&!document.hidden)timer=setInterval(()=>selectSlide(index+1,true),5800)};
  dots.forEach((d,i)=>d.addEventListener('click',()=>{selectSlide(i,true);schedule()}));pauseButton.addEventListener('click',()=>{paused=!paused;setPause();schedule()});heroGallery.addEventListener('mouseenter',()=>{hovered=true;schedule()});heroGallery.addEventListener('mouseleave',()=>{hovered=false;schedule()});heroGallery.addEventListener('focusin',()=>{focused=true;schedule()});heroGallery.addEventListener('focusout',e=>{if(!heroGallery.contains(e.relatedTarget)){focused=false;schedule()}});document.addEventListener('visibilitychange',schedule);if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;schedule()},{threshold:.2}).observe(heroGallery)}reduceMotion.addEventListener?.('change',()=>{paused=reduceMotion.matches;setPause();schedule()});selectSlide(0,false);setPause();schedule();
 }
-const cookies=q('.cookie-banner');function showCookies(){if(cookies)cookies.classList.add('show')}function dismissCookies(){try{localStorage.setItem('ks-cookie-info-v1','acknowledged')}catch{}cookies?.classList.remove('show')}qa('[data-cookies]').forEach(b=>b.addEventListener('click',showCookies));q('[data-cookie-close]')?.addEventListener('click',dismissCookies);try{if(!localStorage.getItem('ks-cookie-info-v1'))setTimeout(showCookies,2100)}catch{setTimeout(showCookies,2100)}
+const cookies=q('.cookie-banner');
+let reviewStarted=false;
+function pref(){try{return localStorage.getItem('ks-cookie-preference-v2')}catch{return null}}
+function showCookies(){cookies?.classList.add('show')}
+function setPref(value){try{localStorage.setItem('ks-cookie-preference-v2',value)}catch{}cookies?.classList.remove('show');if(value==='external')loadReviews();else if(reviewStarted)location.reload()}
+qa('[data-cookies]').forEach(b=>b.addEventListener('click',showCookies));
+q('[data-cookie-close]')?.addEventListener('click',()=>setPref('essential'));
+q('[data-cookie-external]')?.addEventListener('click',()=>setPref('external'));
+if(!pref())setTimeout(showCookies,1450);
+function loadReviews(){
+ const host=q('#reviews-widget'),status=q('#review-status'),btn=q('#load-reviews');if(!host||reviewStarted)return;
+ reviewStarted=true;host.hidden=false;btn.disabled=true;btn.textContent='Beoordelingen laden…';status.textContent='De Google-beoordelingen worden geladen.';
+ const widget=document.createElement('div');widget.className='elfsight-app-454d9aa1-2473-4a6d-a7fb-71d5e49bb726';widget.setAttribute('data-elfsight-app-lazy','');host.appendChild(widget);
+ const script=document.createElement('script');script.src='https://elfsightcdn.com/platform.js';script.async=true;script.referrerPolicy='strict-origin-when-cross-origin';
+ let finished=false;function done(){if(finished)return;finished=true;btn.hidden=true;status.textContent='';q('#review-consent')?.setAttribute('hidden','');observer?.disconnect()}
+ function fail(){if(finished)return;finished=true;status.textContent='De widget is momenteel niet beschikbaar. Bekijk de beoordelingen rechtstreeks via het Google-profiel.';btn.hidden=true;observer?.disconnect()}
+ const observer=typeof MutationObserver==='function'?new MutationObserver(()=>{if(widget.querySelector('iframe,[class*="review"],[class*="Review"],[class*="widget"],[class*="Widget"]')||widget.shadowRoot)done()}):null;
+ observer?.observe(widget,{childList:true,subtree:true});
+ script.addEventListener('error',fail);document.head.appendChild(script);setTimeout(()=>{if(widget.children.length||widget.shadowRoot)done();else fail()},15000);
+}
+q('#load-reviews')?.addEventListener('click',loadReviews);
+if(pref()==='external')loadReviews();
 const form=q('#contact-form');if(form){const wanted=new URLSearchParams(location.search).get('dienst');if(wanted){const s=q('[name=dienst]',form);if(Array.from(s.options).some(o=>o.value===wanted))s.value=wanted}form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const body='Naam: '+d.get('naam')+'\nE-mail: '+d.get('email')+'\nTelefoon: '+d.get('telefoon')+'\nGemeente: '+d.get('gemeente')+'\nDienst: '+d.get('dienst')+'\n\n'+d.get('bericht');const url='mailto:info@ks-cleaning.be?subject='+encodeURIComponent('Aanvraag KS Cleaning – '+d.get('dienst'))+'&body='+encodeURIComponent(body);q('.status',form).textContent='Je e-mailprogramma wordt geopend. Verstuur daar je bericht om de aanvraag te verzenden.';location.href=url})}
 if(matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches){
  const custom=document.createElement('span');custom.className='ks-cursor';custom.setAttribute('aria-hidden','true');document.body.appendChild(custom);document.documentElement.classList.add('cursor-enhanced');
@@ -85,4 +106,15 @@ if(wizard){
  q('#quote-load-online').addEventListener('click',e=>{const iframe=document.createElement('iframe');iframe.title='Online richtprijsaanvraag van KS Cleaning';iframe.src='https://form.typeform.com/to/uiRivxCZ?typeform-embed=embed-widget';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.setAttribute('allow','fullscreen');q('#quote-embed').append(iframe);e.currentTarget.hidden=true});
  const wanted=new URLSearchParams(location.search).get('dienst');const preferred=qa('input[name="quote-service"]',wizard).find(el=>el.value===wanted);if(preferred)preferred.checked=true;
  show(0,false);
+}
+
+
+// Keep long copy readable and selectable. Sentence-level hover is visual only.
+if(typeof Intl.Segmenter==='function'){
+ const sentences=new Intl.Segmenter('nl-BE',{granularity:'sentence'});
+ qa('main p,main .article li,main .places li,main dt,main dd,.footer p,.topbar .shell>span,.trust-item small,.choice-text small,.hero-caption').forEach(el=>{
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:node=>node.textContent.trim()&&!node.parentElement.closest('a,button,script,style,.ks-sentence,.rating-line')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){const fragment=document.createDocumentFragment();for(const {segment} of sentences.segment(node.textContent)){if(!segment.trim()){fragment.append(document.createTextNode(segment));continue}const span=document.createElement('span');span.className='ks-sentence';span.textContent=segment;fragment.append(span)}node.replaceWith(fragment)}
+ });
 }

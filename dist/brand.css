@@ -262,3 +262,98 @@ a,button,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .hero-copy>*{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
  .js .reveal{transform:none!important;opacity:1!important}
 }
+
+/* Last-mile identity: genuine platform links, real reviews, sentence-level detail. */
+.social-links{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.social-icon{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:39px;height:39px;border:1px solid #d6e0ed;background:white;color:#243f67;border-radius:4px;position:relative;text-decoration:none!important;transition:background .23s,border-color .23s,transform .28s var(--curve),box-shadow .25s}
+.social-icon svg{width:20px;height:20px;display:block;transition:transform .28s var(--curve)}
+.social-icon .google-g{width:20px;height:20px;display:block;object-fit:contain;flex-shrink:0}
+.social-icon.facebook{color:#0866ff}.social-icon.instagram{color:#b32b87}
+.social-icon:hover{transform:translateY(-3px);border-color:#85a6cc;box-shadow:0 6px 11px #10283e26}
+.social-icon.facebook:hover{background:#0866ff;border-color:#0866ff;color:white}.social-icon.instagram:hover{background:#b32b87;border-color:#b32b87;color:white}
+.social-icon.google:hover{background:#fff;border-color:#93b4d7}
+.social-icon:hover svg{transform:scale(1.13)}
+.top-social{gap:6px;margin-left:1px;padding:3px 0}
+.top-social .social-icon{width:25px;height:25px;border:1px solid #c7d5e5;border-radius:2px}
+.top-social .social-icon svg,.top-social .google-g{width:15px;height:15px}
+.footer-social{margin-top:19px;gap:8px}.footer-social .social-icon{width:39px;height:39px;background:#fff}.footer-social .facebook:hover{background:#0866ff}.footer-social .instagram:hover{background:#b32b87}
+.footer-social .google:hover{background:#fff}
+.footer-social .social-icon:focus-visible,.top-social .social-icon:focus-visible{outline-color:#a9c8ef}
+.google-g{object-fit:contain}
+.reviews-section{background:#fff;padding:57px 0 64px;border-top:1px solid #d9e3ed;border-bottom:1px solid #d9e3ed}
+.reviews-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:clamp(26px,5vw,68px)}
+.review-score{min-width:0}.review-score h2{font-size:clamp(2.2rem,4vw,4rem);line-height:1.04;margin-bottom:23px}
+.rating-line{display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.rating-value{font-size:clamp(3.75rem,6.1vw,6.3rem);line-height:.95;color:#192e50;font-weight:400;letter-spacing:-.07em;font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .25s}
+.rating-value>span{font-size:.39em;color:#63768f;letter-spacing:-.04em;margin-left:6px;vertical-align:baseline}
+.rating-stars{display:flex;gap:4px;font-size:1.56rem;line-height:1.25;color:#e5a317}
+.rating-stars span{display:inline-block;transform-origin:50% 70%;transition:transform .27s var(--curve),color .25s}
+.rating-line p{font-size:1.01rem;color:#425570;margin-top:3px}
+.review-date{color:#66778d;font-size:.81rem;margin:14px 0 0;line-height:1.4}
+.reviews-actions{display:grid;gap:10px;justify-items:stretch;border-left:1px solid #d6e0ed;padding:0 0 0 27px;align-content:center}
+.google-profile-link{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #c4cfdf;color:#273d5b;min-height:56px;padding:11px 16px;font-weight:500;line-height:1.25;border-radius:2px;box-shadow:none;transition:border-color .25s,box-shadow .25s,transform .25s,color .25s}
+.google-profile-link .google-g{width:25px;height:25px;flex:none}
+.google-profile-link:hover{border-color:#7c9fc9;box-shadow:0 5px 13px #12294313;transform:translateY(-2px);color:#365d92}
+.reviews-actions .btn{width:100%;min-height:52px;padding:11px 13px}
+.reviews-actions .btn:disabled{opacity:.68;cursor:default}
+.review-consent{font-size:.85rem;line-height:1.45;color:#627187;margin-top:3px}
+.review-status{font-size:.92rem;color:#506884;margin-top:13px}.review-status:empty{display:none}
+.reviews-widget{margin-top:30px;min-width:0}.reviews-widget[hidden]{display:none}
+.cookie-banner .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cookie-banner .actions .btn{font-size:.89rem;min-height:47px;padding:9px 10px}
+.cookie-policy-link{display:inline-block;margin-top:10px;font-size:.83rem;color:#355b89;text-decoration:underline;text-underline-offset:3px}
+.cookie-banner p{line-height:1.45}
+/* One clean logo entrance, without decorative rings or a generic glow. */
+.intro{background:#fff;animation:ks-intro-exit 1.5s var(--curve) both}
+.intro-ring{display:none}
+.intro .intro-logo{animation:ks-intro-brand .9s var(--curve) both;width:min(380px,78vw)!important}
+.intro-logo:after{background:linear-gradient(112deg,transparent 35%,#fff9 49%,transparent 62%);animation:ks-intro-clean 1s .1s var(--curve) both}
+@keyframes ks-intro-brand{from{transform:translateY(7px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes ks-intro-clean{from{transform:translateX(-96%)}to{transform:translateX(110%)}}
+@keyframes ks-intro-exit{0%,75%{visibility:visible;opacity:1}to{visibility:hidden;opacity:0}}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+/* Every reading surface reacts, without making plain words pretend to be buttons. */
+@media(hover:hover) and (pointer:fine){
+ :is(main,.footer,.topbar) :is(h1,h2,h3,p,li,dt,dd,small,strong,summary,label,.eyebrow,.cap,.hero-caption,.field label,.quote-step-label,.quote-steps li,.choice-text strong,.choice-text small,.credit>span,.preview-notice){transition:color .25s var(--curve),background-color .25s var(--curve)}
+ main :is(h1,h2,h3):hover{color:#5278a6}
+ .hero h1 span{transition:color .25s}.hero h1 span:hover{color:#263f63}
+ main :is(p,li,dt,dd,small,strong,.eyebrow,.field label,.quote-step-label,.quote-steps li,.choice-text strong,.choice-text small):hover{color:#315d91}
+ .ks-sentence{transition:color .22s,background-color .22s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ main .ks-sentence:hover{color:#244b7b;background:#e8f0fa}
+ .footer :is(h3,p,li,small,span):hover,.topbar :is(span,a):hover{color:#fff}
+ .footer .ks-sentence:hover,.topbar .ks-sentence:hover{background:#ffffff0b;color:#fff}
+ .split-copy :is(p,li,h2,.eyebrow):hover,.split-copy .ks-sentence:hover{color:#fff;background:transparent}
+ .split-copy h2:hover{color:#c6dbf4}
+ .field label:hover{color:#416da4}
+ .quote-steps li:hover{color:#3e679b}
+ .rating-stars span:hover{transform:translateY(-2px) scale(1.14);color:#d79508}
+ .rating-value:hover{color:#5679a6}
+ .review-score h2:hover{color:#4d76a6}
+ .subhero img:hover{filter:brightness(1.04);transform:translateY(-3px);box-shadow:11px 11px 0 #cdddef}
+ .subhero img{transition:filter .3s,transform .3s var(--curve),box-shadow .3s}
+ .trust-item:hover{background:#e7eef64f}.trust-item{transition:background-color .25s}
+ .crown-mark:hover{transform:translateY(-2px) rotate(-8deg)}
+ .footer .ks-mark:hover{filter:brightness(1.15)}
+ .nav .ks-mark:hover{filter:saturate(1.08)}
+ .logo img:focus-visible{outline:2px solid #7599c4}
+ .service-card:hover .photo img,.gallery-card:hover img{filter:saturate(1.025)}
+ .service-card .photo img,.gallery-card img{transition:transform .65s var(--curve),filter .3s}
+ .hero-photo .glass-light{opacity:0}.hero-photo.shimmer .glass-light{animation:none}
+}
+@media(max-width:900px){
+ .top-social{gap:5px}.top-social .social-icon{height:24px;width:24px}
+ .reviews-head{gap:20px}.reviews-actions{padding-left:20px}
+}
+@media(max-width:620px){
+ .top-social{display:none}.footer-social{gap:11px;margin-top:16px}
+ .footer-social .social-icon{height:44px;width:44px}.footer-social .social-icon svg,.footer-social .google-g{height:22px;width:22px}
+ .reviews-section{padding:36px 0 42px}.reviews-head{grid-template-columns:1fr;gap:19px}
+ .review-score h2{font-size:2.25rem;margin-bottom:17px}
+ .rating-line{gap:15px}.rating-value{font-size:4.4rem}.rating-stars{font-size:1.38rem;gap:3px}
+ .review-date{font-size:.79rem;margin-top:11px}
+ .reviews-actions{border-left:0;border-top:1px solid #d7e1ed;padding:16px 0 0}
+ .google-profile-link{min-height:49px;gap:13px}.reviews-actions .btn{min-height:49px}
+ .review-consent{font-size:.82rem}.reviews-widget{margin-top:19px}
+ .cookie-banner .actions .btn{font-size:.83rem;min-height:47px}
+}
+@media(prefers-reduced-motion:reduce){.intro{display:none!important}.rating-stars span,.social-icon,.social-icon svg,.ks-sentence{transition:none!important}}
