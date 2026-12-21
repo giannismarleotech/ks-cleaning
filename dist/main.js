@@ -24,3 +24,65 @@ if(matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: n
 }
 
 if(matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches){qa('.service-card').forEach(card=>{card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;card.style.setProperty('--card-x',x*100+'%');card.style.setProperty('--card-y',y*100+'%');card.style.setProperty('--tilt-x',(0.5-y)*3.5+'deg');card.style.setProperty('--tilt-y',(x-0.5)*4.5+'deg')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')})})}
+
+// Mobile navigation and accessible quote wizard.
+if(toggle&&links){
+ const closeMenu=()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Menu openen');document.body.classList.remove('menu-open')};
+ toggle.addEventListener('click',()=>document.body.classList.toggle('menu-open',links.classList.contains('open')));
+ qa('a',links).forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();toggle.focus()}});
+ document.addEventListener('click',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!toggle.contains(e.target))closeMenu()});
+}
+const wizard=q('#quote-form');
+if(wizard){
+ const steps=qa('[data-quote-step]',wizard), indicators=qa('.quote-steps li',wizard), next=q('#quote-next'), back=q('#quote-back'), detailBox=q('#quote-detail-fields'), error=q('.quote-error'), cache={};
+ let step=0, chosen='', summaryText='';
+ const select=(label, options, required=false)=>({label,options,required});
+ const num=(label,required=false)=>({label,type:'number',required});
+ const frequency=select('Frequentie',['Eenmalige reiniging','Periodiek onderhoud','Nog te bespreken']);
+ const schema={
+  'glazenwasser-gent':[num('Aantal ramen'),select('Grootte van de ramen',['Kleine ramen','Gemiddelde ramen','Grote ramen / glaspartijen','Verschillende formaten','Weet ik niet']),select('Hoogte / verdieping',['Gelijkvloers','1e verdieping','2e verdieping','3e verdieping of hoger','Meerdere verdiepingen']),select('Welke zijde?',['Buitenzijde','Binnen- en buitenzijde','Binnenzijde']),frequency],
+  'gevel-en-dak-reiniging':[select('Te reinigen oppervlak',['Gevel','Dak','Luifel','Terras of oprit','Dakgoten','Andere'],true),num('Oppervlakte in m² (indien bekend)'),select('Soort gebouw',['Woning','Bedrijfsgebouw','Andere']),select('Bereikbaarheid',['Goed bereikbaar','Op hoogte','Moeilijk bereikbaar','Weet ik niet'])],
+  'softwash-reiniging':[select('Te reinigen oppervlak',['Dak','Gevel','Terras','Houtwerk','Andere'],true),num('Oppervlakte in m² (indien bekend)'),select('Vervuiling',['Mos / algen','Aanslag','Andere / onbekend']),select('Bereikbaarheid',['Goed bereikbaar','Op hoogte','Moeilijk bereikbaar','Weet ik niet'])],
+  'mobielecar-en-truckwash':[select('Type voertuigen',['Personenwagens','Bestelwagens','Vrachtwagens','Gemengd wagenpark'],true),num('Aantal voertuigen',true),frequency],
+  'interieurcleaning-tapijten':[select('Wat wilt u reinigen?',['Tapijten','Zetels','Interieur en bekleding','Combinatie'],true),num('Aantal stukken (indien bekend)'),num('Oppervlakte in m² (indien bekend)'),select('Locatie',['Woning','Kantoor of bedrijf','Andere'])],
+  'containerreiniging':[num('Aantal containers',true),select('Type container',['Afvalcontainer','Bedrijfscontainer','Andere / onbekend']),frequency],
+  'zonnepanelen':[num('Aantal zonnepanelen',true),select('Plaatsing',['Schuin dak','Plat dak','Op de grond','Andere / onbekend']),select('Bereikbaarheid',['Goed bereikbaar','Op hoogte','Weet ik niet'])]
+ };
+ function saveDetails(){if(chosen)cache[chosen]=qa('input,select',detailBox).map(el=>el.value)}
+ function makeField(def,i){
+  const field=document.createElement('div');field.className='field';
+  const label=document.createElement('label'), id='qd-'+i;label.htmlFor=id;label.textContent=def.label+(def.required?' *':'');field.append(label);
+  let input;
+  if(def.options){input=document.createElement('select');input.add(new Option('Maak een keuze',''));def.options.forEach(o=>input.add(new Option(o,o)))}
+  else {input=document.createElement('input');input.type=def.type||'text';if(def.type==='number'){input.min='1';input.max='1000000';input.step='1';input.inputMode='numeric';input.placeholder='Aantal';}}
+  input.id=id;input.dataset.label=def.label;input.required=!!def.required;
+  if(cache[chosen]?.[i]!==undefined)input.value=cache[chosen][i];
+  field.append(input);return field;
+ }
+ function currentChoice(){return q('input[name="quote-service"]:checked',wizard)}
+ function titleForChoice(){return currentChoice()?.closest('label')?.querySelector('strong')?.textContent||''}
+ function details(){saveDetails();const selected=currentChoice();if(!selected)return;chosen=selected.value;detailBox.replaceChildren(...schema[chosen].map(makeField));q('#quote-detail-intro').textContent='Uw keuze: '+titleForChoice()+'. Vul in wat u al weet.'}
+ function summary(){
+  const groups=[['Dienst',[['Reiniging',titleForChoice()],...qa('input,select',detailBox).map(el=>[el.dataset.label,el.value||'Nog te bespreken']),['Bijkomende informatie',q('#q-notes').value.trim()||'Geen']]],['Uw gegevens',[['Naam',q('#q-name').value.trim()],['Postcode en gemeente',q('#q-town').value.trim()],['E-mail',q('#q-email').value.trim()],['Telefoon',q('#q-phone').value.trim()||'Niet opgegeven']]]];
+  const box=q('#quote-summary');box.replaceChildren();
+  groups.forEach(([heading,values],i)=>{const container=document.createElement('section');const header=document.createElement('div');header.className='summary-heading';const h=document.createElement('h3');h.textContent=heading;const edit=document.createElement('button');edit.type='button';edit.textContent='Wijzigen';edit.className='summary-edit';edit.addEventListener('click',()=>show(i===0?0:2));header.append(h,edit);container.append(header);const dl=document.createElement('dl');values.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)});container.append(dl);box.append(container)});
+  summaryText='Aanvraag richtprijs KS Cleaning\n\n'+groups.map(([heading,values])=>heading+'\n'+values.map(([k,v])=>k+': '+v).join('\n')).join('\n\n');
+  q('#quote-send').href='mailto:info@ks-cleaning.be?subject='+encodeURIComponent('Richtprijs KS Cleaning – '+titleForChoice())+'&body='+encodeURIComponent(summaryText);
+ }
+ function show(n, focus=true){step=n;steps.forEach((s,i)=>s.hidden=i!==n);indicators.forEach((el,i)=>{el.classList.toggle('current',i===n);el.classList.toggle('done',i<n);if(i===n)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});q('.quote-step-label').textContent='Stap '+(n+1)+' van 4';q('.quote-progress-track').style.setProperty('--progress',((n+1)/4*100)+'%');back.hidden=n===0;next.hidden=n===3;next.textContent=n===2?'Bekijk uw aanvraag':'Volgende stap';if(n===1)details();if(n===3)summary();if(focus){steps[n].querySelector('h2').focus({preventScroll:true});if(window.matchMedia('(max-width:900px)').matches)wizard.scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'})}}
+ function advance(){
+  if(step===0&&!currentChoice()){error.hidden=false;steps[0].querySelector('input').focus();return}
+  error.hidden=true;
+  const inputs=qa('input,select,textarea',steps[step]);
+  for(const el of inputs){if(el.required&&typeof el.value==='string'&&!el.value.trim()){el.setCustomValidity('Vul dit veld in.')}else el.setCustomValidity('');if(!el.checkValidity()){el.reportValidity();return}}
+  if(step===1)saveDetails();if(step<3)show(step+1)
+ }
+ next.addEventListener('click',advance);back.addEventListener('click',()=>{if(step===1)saveDetails();if(step>0)show(step-1)});
+ wizard.addEventListener('submit',e=>{e.preventDefault();if(step<3)advance()});
+ wizard.addEventListener('input',e=>{e.target.setCustomValidity?.('');if(e.target.name==='quote-service')error.hidden=true});
+ q('#quote-copy').addEventListener('click',async()=>{const status=q('#quote-status');try{await navigator.clipboard.writeText(summaryText);status.textContent='Uw aanvraag is gekopieerd. Plak ze in een e-mail naar info@ks-cleaning.be.'}catch{status.textContent='Kopiëren is niet beschikbaar. Gebruik de e-mailknop.'}});
+ q('#quote-load-online').addEventListener('click',e=>{const iframe=document.createElement('iframe');iframe.title='Online richtprijsaanvraag van KS Cleaning';iframe.src='https://form.typeform.com/to/uiRivxCZ?typeform-embed=embed-widget';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.setAttribute('allow','fullscreen');q('#quote-embed').append(iframe);e.currentTarget.hidden=true});
+ const wanted=new URLSearchParams(location.search).get('dienst');const preferred=qa('input[name="quote-service"]',wizard).find(el=>el.value===wanted);if(preferred)preferred.checked=true;
+ show(0,false);
+}
