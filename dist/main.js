@@ -29,7 +29,7 @@ function loadReviews(){
  reviewStarted=true;host.hidden=false;btn.disabled=true;btn.textContent='Beoordelingen laden…';status.textContent='De Google-beoordelingen worden geladen.';
  const widget=document.createElement('div');widget.className='elfsight-app-454d9aa1-2473-4a6d-a7fb-71d5e49bb726';widget.setAttribute('data-elfsight-app-lazy','');host.appendChild(widget);
  const script=document.createElement('script');script.src='https://elfsightcdn.com/platform.js';script.async=true;script.referrerPolicy='strict-origin-when-cross-origin';
- let finished=false;function done(){if(finished)return;finished=true;btn.hidden=true;status.textContent='';q('#review-consent')?.setAttribute('hidden','');observer?.disconnect()}
+ let finished=false;function done(){if(finished)return;finished=true;btn.hidden=true;status.textContent='';q('#reviews')?.classList.add('reviews-loaded');q('#review-consent')?.setAttribute('hidden','');observer?.disconnect()}
  function fail(){if(finished)return;finished=true;status.textContent='De widget is momenteel niet beschikbaar. Bekijk de beoordelingen rechtstreeks via het Google-profiel.';btn.hidden=true;observer?.disconnect()}
  const observer=typeof MutationObserver==='function'?new MutationObserver(()=>{if(widget.querySelector('iframe,[class*="review"],[class*="Review"],[class*="widget"],[class*="Widget"]')||widget.shadowRoot)done()}):null;
  observer?.observe(widget,{childList:true,subtree:true});

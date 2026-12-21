@@ -357,3 +357,21 @@ a,button,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .cookie-banner .actions .btn{font-size:.83rem;min-height:47px}
 }
 @media(prefers-reduced-motion:reduce){.intro{display:none!important}.rating-stars span,.social-icon,.social-icon svg,.ks-sentence{transition:none!important}}
+/* The official Google G artwork includes its prescribed clear space.
+   Give the entire unmodified asset enough room for a legible symbol. */
+.top-social .social-icon{width:34px;height:34px;background:#fff}
+.top-social .social-icon svg{width:14px;height:14px}
+.top-social .social-icon.google .google-g{width:34px;height:34px;max-width:none}
+.top-social .social-icon.facebook:hover{background:#0866ff}.top-social .social-icon.instagram:hover{background:#b32b87}
+.footer-social .social-icon{width:45px;height:45px}
+.footer-social .social-icon svg{width:17px;height:17px}
+.footer-social .social-icon.google .google-g{width:45px;height:45px;max-width:none}
+.google-profile-link{min-height:60px;padding:3px 13px 3px 5px;gap:4px}
+.google-profile-link .google-g{width:53px;height:53px;max-width:none}
+.reviews-loaded .rating-line,.reviews-loaded .review-date{display:none!important}
+.reviews-loaded .review-score h2{margin-bottom:0}
+.reviews-loaded .reviews-head{align-items:center}
+.reviews-loaded .reviews-actions{border-left:0;padding-left:0}
+.reviews-loaded .reviews-widget{margin-top:22px}
+@media(max-width:900px){.top-social .social-icon{width:30px;height:30px}.top-social .social-icon.google .google-g{width:30px;height:30px}}
+@media(max-width:620px){.google-profile-link{min-height:54px}.google-profile-link .google-g{width:46px;height:46px}.reviews-loaded .reviews-actions{padding-top:10px}.reviews-loaded .reviews-widget{margin-top:13px}}
