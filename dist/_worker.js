@@ -51,7 +51,9 @@ export default {
         })
         if(preview)headers.set('X-Robots-Tag','noindex, nofollow')
         if(request.method==='HEAD')return new Response(null,{headers})
-        return renderedPage(new Response(response.body,{headers}),page)
+        const live=renderedPage(new Response(response.body,{headers}),page)
+        if(page!=='/'||request.method!=='GET'||Date.now()>=Date.parse('2027-01-03T23:00:00Z'))return live
+        return new HTMLRewriter().on("body",{element(el){el.append('<script defer src="/feest26.js"></script>',{html:true})}}).transform(live)
       }
     }catch{ /* Gebruik de statische kopie als de beheerdienst niet reageert. */ }
     const original=await env.ASSETS.fetch(request)
