@@ -21,6 +21,35 @@ function renderedPage(response, page) {
 export default {
   async fetch(request,env){
     const u=new URL(request.url)
+    if(/^\/(beheer|dashboard)(?:\/|$)/.test(u.pathname)){
+      if(u.hostname!==mainHost||u.pathname.startsWith('/beheer')||u.pathname==='/dashboard/'){
+        const target=new URL('/dashboard',mainOrigin)
+        if(u.pathname.startsWith('/dashboard/'))target.pathname=u.pathname.replace(/\/$/,'')
+        target.search=u.search
+        return Response.redirect(target.href,302)
+      }
+      if(!['GET','HEAD','POST'].includes(request.method))return new Response(null,{status:405})
+      if(request.method==='POST'&&request.headers.get('Origin')!==mainOrigin)return new Response(null,{status:403})
+      const path=u.pathname.slice('/dashboard'.length)||'/'
+      if(path.startsWith('//')||path.startsWith('/render/')||path.startsWith('/media/'))return new Response(null,{status:404})
+      u.pathname=path
+      const headers=new Headers(request.headers)
+      const session=(headers.get('Cookie')||'').split(';').map(v=>v.trim()).find(v=>/^__Host-cb=[a-f0-9]{64}$/.test(v))
+      headers.delete('Cookie')
+      headers.delete('Authorization')
+      if(session)headers.set('Cookie',session)
+      const upstream=await env.PORTAL.fetch(new Request(u,{method:request.method,headers,body:request.body,redirect:'manual'}))
+      const h=new Headers(upstream.headers)
+      h.set('Cache-Control','private, no-store')
+      h.set('X-Robots-Tag','noindex, nofollow')
+      if(request.method==='GET'&&h.get('Content-Type')?.startsWith('text/html')){
+        const html=(await upstream.text()).replace(/(href|src)="\//g,'$1="/dashboard/')
+        h.delete('Content-Length')
+        h.delete('Content-Encoding')
+        return new Response(html,{status:upstream.status,headers:h})
+      }
+      return new Response(upstream.body,{status:upstream.status,headers:h})
+    }
     if(!['GET','HEAD'].includes(request.method))return new Response('Methode niet toegelaten.',{status:405,headers:{Allow:'GET, HEAD'}})
     if(u.hostname==='nl.ks-cleaning.be'){
       return Response.redirect(mainOrigin+u.pathname+u.search,301)
@@ -30,7 +59,6 @@ export default {
       u.pathname='/sitemap.xml'
       return env.ASSETS.fetch(new Request(u,request))
     }
-    if(/^\/(beheer|dashboard)\/?$/.test(u.pathname))return Response.redirect(dashboard+'/',302)
     const page=u.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/?$/,'/')
     if(!routes.has(page))return env.ASSETS.fetch(request)
     if(page!==u.pathname){
